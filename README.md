@@ -1,11 +1,43 @@
-# GitHub MCP + AI Asistan
+# Open-source AI Agent for GitHub via MCP + Groq
 
-Acik kaynak LLM (Groq Llama) ile GitHub API'sine sohbet ederek erisim. Iki bagimsiz arayuz:
+> Acik kaynak LLM (Llama 3.3 via Groq) ile GitHub'a dogal dilde sohbet ederek erisim.
+> Conversational AI agent for GitHub: ask natural-language questions about your repos,
+> PRs, issues, code, and workflows — powered by open-source LLMs and the Model Context Protocol.
 
-1. **`chat_app.py`** — Streamlit web arayuzu, Groq Llama, 19 GitHub tool (onerilen)
-2. **`server.py`** — Claude Desktop / Cursor / herhangi bir MCP istemcisi icin yerel MCP server
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.57+-FF4B4B.svg)](https://streamlit.io/)
+[![Groq](https://img.shields.io/badge/Groq-Llama%203.3%2070B-orange.svg)](https://groq.com/)
+[![MCP](https://img.shields.io/badge/MCP-compatible-green.svg)](https://modelcontextprotocol.io/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
+
+---
+
+## Ne yapar?
+
+Bu proje GitHub API'sine **dogal dilde** erisim sunar — UI'da tiklamak yerine yazarak:
+
+- "Repolarimi listele, kac tane var?"
+- "fastapi/fastapi'nin son 5 release'i ne?"
+- "PR #15472'nin diff'ini goster"
+- "Hangi org'lara uyeyim?"
+- "fazliefe'nin actigi tum issue'lari bul"
+
+Iki bagimsiz arayuz sunar:
+
+| Arayuz | Dosya | Kullanim |
+|---|---|---|
+| **Streamlit web app** (onerilen) | `chat_app.py` | Tarayici uzerinden chat, 19 GitHub tool, Groq Llama |
+| **MCP server** | `server.py` | Claude Desktop / Cursor / MCP istemcileri ile konusur |
 
 Her ikisi de ayni `tokens.json` dosyasini paylasir.
+
+## Neden?
+
+- ✅ **Acik kaynak LLM** — Llama 3.3 70B (Meta), Groq uzerinden ucretsiz tier
+- ✅ **MCP-uyumlu** — server.py herhangi bir MCP client'i ile konusur (Claude Desktop dahil)
+- ✅ **Yerel** — sadece sen ve Groq goruyor, hicbir ara servis yok
+- ✅ **Genisletilebilir** — yeni GitHub tool'u eklemek 10 satir kod
+- ✅ **Tip-safe schema** — Llama'nin str/int karistirma sorunlarina karsi otomatik coerce
 
 ---
 
