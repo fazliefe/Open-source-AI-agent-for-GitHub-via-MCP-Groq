@@ -1,0 +1,8 @@
+mcp
+httpx
+fastapi
+uvicorn
+python-multipart
+streamlit
+openai
+python-dotenv
